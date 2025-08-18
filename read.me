@@ -1,0 +1,114 @@
+# 📋 QR Image Generator 🖼️🔗
+
+![Node.js](https://img.shields.io/badge/Node.js-14.x%2B-green)
+![Sharp](https://img.shields.io/badge/Sharp-0.30.x-blue)
+![Canvas](https://img.shields.io/badge/Canvas-2.11.x-orange)
+
+## 📌 Descripción
+
+Este proyecto permite generar imágenes compuestas a partir de:
+- Una **plantilla base** 🖼️
+- Múltiples imágenes de **códigos QR** 🔢
+- Texto personalizado ✏️
+
+Perfecto para crear materiales promocionales, entradas digitales o cualquier documento que requiera incorporar múltiples QRs de forma automatizada.
+
+## 🚀 Características Principales
+
+- ⚡ Procesamiento **paralelo** de imágenes (hasta 5 simultáneamente)
+- 📊 Generación de **reportes** de ejecución
+- 🛠️ **Configuración flexible** de posiciones y estilos
+- 📝 Sistema de **logging** de errores
+- 🎨 Soporte para múltiples formatos (PNG, JPG, JPEG)
+
+## 📂 Estructura del Proyecto
+
+```
+/qr-image-generator/
+├── 📂 input/
+│   ├── 🖼️ base.png            # Imagen plantilla base
+│   └── 📂 qrs/                # Carpeta con imágenes QR
+│       ├── 1.png
+│       ├── 2.png
+│       └── ... (400+ archivos)
+├── 📂 output/                 # Imágenes generadas
+├── 📜 generate.js             # Script principal
+├── 📜 error_log.txt           # Registro de errores (generado automáticamente)
+└── 📜 package.json            # Dependencias del proyecto
+```
+
+## ⚙️ Configuración
+
+Edita el objeto `config` en `generate.js` para personalizar:
+
+```javascript
+const config = {
+  qrPosition: { x: 600, y: 1600, width: 1300, height: 1300 }, // Posición y tamaño del QR
+  textPosition: { x: 'center', y: 3400 }, // Posición del texto
+  textStyle: {
+    font: '24px Montserrat',
+    fontWeight: 'bold',
+    color: '#ffffff',
+    textAlign: 'center'
+  },
+  concurrentProcesses: 5 // Número de imágenes a procesar simultáneamente
+};
+```
+
+## 🛠️ Instalación
+
+1. Clona el repositorio
+2. Instala las dependencias:
+
+```bash
+npm install
+```
+
+3. Coloca tus archivos en las carpetas correspondientes:
+   - Imagen base en `/input/base.png`
+   - QRs en `/input/qrs/`
+
+## � Ejecución
+
+```bash
+node generate.js
+```
+
+## 📊 Salida
+
+El script generará:
+- Imágenes procesadas en `/output/`
+- Un reporte en consola con estadísticas
+- Un archivo `error_log.txt` si existen errores
+
+Ejemplo de output:
+```
+✅ Imagen generada: output_1.png
+✅ Imagen generada: output_2.png
+🛑 Error procesando qr_corrupto.png: Error: Input file is corrupt
+
+Procesamiento completado:
+- Total: 400 imágenes
+- Exitosas: 398
+- Fallidas: 2
+- Tiempo: 45.21 segundos
+```
+
+## 🐛 Solución de Problemas
+
+Si encuentras errores:
+1. Verifica que las imágenes QR sean válidas
+2. Comprueba los paths en la configuración
+3. Revisa `error_log.txt` para detalles
+
+## 🤝 Contribución
+
+¡Contribuciones son bienvenidas! Por favor abre un issue o pull request.
+
+## 📄 Licencia
+
+MIT © Omar Rojas.
+
+---
+
+✨ **Hecho con Node.js y Sharp** ✨
